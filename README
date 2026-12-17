@@ -1,0 +1,34 @@
+To be used to generate schedules of equal time blocks for event planning
+
+How to use this thingamajig:
+
+Take your form response, put the csv in the data folder
+
+If you need to split the csv by a specific column into two csv files, use file_sep.py
+If you don't, skip this part
+Edit config_sep.json as such:
+{
+  "sep_file_path": "data/name_of_your_file.csv",
+  "column_name": "column_name",
+  "type_1": "Response 1",
+  "type_2": "response 2"
+}
+Then go into terminal, run python file_sep.py
+This will split the given csv into two new csv files in data/output_sep
+
+In order to generate schedules, modify the config_sched.json as such
+{
+  "input_dir": "data/output_sep - change this to wherever the scheduling data is if you did not use file_sep",
+  "input_csv": "name_of_the_csv.csv",
+  "name_column": "Column title for name here",
+  "availability_column": "Column title for available times here",
+  "time_slots": [Provide a list of time slots you expect to see here - ie, "11:00-12:00", "12:00-13:00", "13:00-14:00" etc.],
+  "parallel_count": 1 - This is how many parallel slots you can have for each time frame, ie if you can have two events at one time put this to 2,
+  "sample_count": 5 - how many random samples you output out of the ones possible,
+  "random_seed": null - leave null unless you really want to use a specific seed,
+  "output_csv": "sampled_schedules.csv"
+}
+Then run python schedule_gen.py in your terminal, you will find your generated schedules in data/output_sched
+
+Of note is that this will ignore entries in time slots that do not conform to one of the time slots or the other, so if you have a text based "other:" in your form or such they will be ignored
+This is best used in conjunction with a google form with a multiple choice option for availability, as this expects that availability column to be in the form " time1, time2, time 3" or some other variant with common delineations

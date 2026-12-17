@@ -1,0 +1,11 @@
+{
+  "input_dir": "data/output_sep - change this to wherever the scheduling data is if you did not use file_sep",
+  "input_csv": "name_of_the_csv.csv",
+  "name_column": "Column title for name here",
+  "availability_column": "Column title for available times here",
+  "time_slots": [Provide a list of time slots you expect to see here - ie, "11:00-12:00", "12:00-13:00", "13:00-14:00" etc.],
+  "parallel_count": 1 - This is how many parallel slots you can have for each time frame, ie if you can have two events at one time put this to 2,
+  "sample_count": 5 - how many random samples you output out of the ones possible,
+  "random_seed": null - leave null unless you really want to use a specific seed,
+  "output_csv": "sampled_schedules.csv"
+}
